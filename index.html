@@ -1,0 +1,124 @@
+<!-- index.html -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Online Registration Form</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="script.js"></script>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f8f9fa; padding: 20px; }
+    .container { max-width: 800px; margin: auto; background: #fff; padding: 20px; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+    h1 { text-align: center; margin-bottom: 20px; }
+    form label { display: block; margin-bottom: 10px; }
+    .row { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+    .row label { flex: 1; }
+    input, select, textarea { width: 100%; padding: 8px; border-radius: 5px; border: 1px solid #ccc; }
+    .actions { margin-top: 20px; text-align: center; }
+    .actions button, .actions .button { padding: 10px 20px; border: none; border-radius: 5px; background: #28a745; color: #fff; cursor: pointer; text-decoration: none; }
+    .actions .button { background: #007bff; }
+    .actions button:hover { background: #218838; }
+    .actions .button:hover { background: #0069d9; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Online Registration Form</h1>
+    <form id="regForm" action="register.php" method="post" enctype="multipart/form-data">
+      
+      <div class="row">
+        <label>First Name<input type="text" name="first_name" required></label>
+        <label>Last Name<input type="text" name="last_name" required></label>
+      </div>
+
+      <div class="row">
+        <label>Date of Birth<input type="date" name="dob" required></label>
+        <label>Gender
+          <select name="gender" required>
+            <option value="">--Select--</option>
+            <option>Female</option>
+            <option>Male</option>
+            <option>Other</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="row">
+        <label>Email<input type="email" name="email" required></label>
+        <label>Password<input type="password" name="password" required></label>
+      </div>
+
+      <div class="row">
+        <label>Phone<input type="text" name="phone" required></label>
+        <label>Alternate Phone<input type="text" name="alt_phone"></label>
+      </div>
+
+      <label>Address<textarea name="address" rows="2" required></textarea></label>
+
+      <div class="row">
+        <label>City<input type="text" name="city" required></label>
+        <label>State<input type="text" name="state" required></label>
+      </div>
+
+      <div class="row">
+        <label>ZIP / PIN<input type="text" name="zip" required></label>
+        <label>Country
+          <select name="country" required>
+            <option value="">--Select--</option>
+            <option>India</option>
+            <option>United States</option>
+            <option>United Kingdom</option>
+            <option>Other</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="row">
+        <label>Occupation<input type="text" name="occupation"></label>
+        <label>Company<input type="text" name="company"></label>
+      </div>
+
+      <div class="row">
+        <label>Website<input type="url" name="website"></label>
+        <label>Bio<textarea name="bio" rows="2"></textarea></label>
+      </div>
+
+      <div class="row">
+        <label>Hobbies (comma separated)<input type="text" name="hobbies"></label>
+        <label>Skills (comma separated)<input type="text" name="skills"></label>
+      </div>
+
+      <div class="row">
+        <label>Education
+          <select name="education">
+            <option value="">--Select--</option>
+            <option>High School</option>
+            <option>Bachelor's</option>
+            <option>Master's</option>
+            <option>Other</option>
+          </select>
+        </label>
+
+        <label>Graduation Year<input type="number" name="grad_year" min="1900" max="2100"></label>
+      </div>
+
+      <div class="row">
+        <label>University<input type="text" name="university"></label>
+        <label>LinkedIn URL<input type="url" name="linkedin"></label>
+      </div>
+
+      <div class="row">
+        <label>Twitter URL<input type="url" name="twitter"></label>
+        <label>Upload Resume (PDF, max 2MB)<input type="file" name="resume" accept="application/pdf" required></label>
+      </div>
+
+      <div class="actions">
+        <button type="submit">Submit Registration</button>
+        <a class="button" href="registrations.php">View All Registrations</a>
+      </div>
+    </form>
+  </div>
+</body>
+</html>
+
